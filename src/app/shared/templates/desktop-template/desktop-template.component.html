@@ -1,0 +1,15 @@
+<ng-container *ngIf="(commonError$ | async) === null">
+  <app-header></app-header>
+  <div
+      *ngIf="(user$ | async)?.loading === false"
+      class="container">
+    <ng-content></ng-content>
+  </div>
+  <div
+      *ngIf="(user$ | async)?.loading === true"
+      class="container">
+    Loading...
+  </div>
+</ng-container>
+<app-common-error *ngIf="(commonError$ | async) !== null">
+</app-common-error>

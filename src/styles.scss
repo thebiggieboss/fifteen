@@ -1,0 +1,32 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 10px;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  font-size: 1.5rem;
+}
+
+.container {
+  max-width: 120rem;
+  margin: 0 auto;
+}
+
+.row {
+  display: flex;
+}
+
+.col-grow {
+  display: block;
+  flex: 1 1 auto;
+}
+
+.col-auto {
+  display: block;
+  flex: 0 1 auto;
+}

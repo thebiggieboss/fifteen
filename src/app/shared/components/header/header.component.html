@@ -1,0 +1,15 @@
+<header class="header container row">
+  <ul class="nav col-grow">
+    <li class="nav__li">
+      <span class="a" (click)="navToHome()">Home</span>
+    </li>
+    <li class="nav__li">
+      <span class="a" (click)="navToAbout()">About</span>
+    </li>
+  </ul>
+  <div
+      *ngIf="(user$ | async)?.entity as user"
+      class="col-auto">
+    <span class="a" (click)="navToAccount()">{{ user.name }}</span>
+  </div>
+</header>

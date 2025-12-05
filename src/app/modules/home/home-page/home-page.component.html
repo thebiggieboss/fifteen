@@ -1,0 +1,11 @@
+<app-desktop-template>
+  <main>
+    <ng-container *ngIf="(user$ | async)?.entity === null">
+      <h1>Welcome</h1>
+      <p>Login to use service</p>
+      <app-login></app-login>
+    </ng-container>
+    <app-dashboard  *ngIf="(user$ | async)?.entity as user">
+    </app-dashboard>
+  </main>
+</app-desktop-template>

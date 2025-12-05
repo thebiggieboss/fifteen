@@ -1,0 +1,26 @@
+.header {
+  padding: 2.4rem 0;
+}
+
+.nav {
+  margin: 0;
+  padding: 0;
+}
+
+.nav__li {
+  display: inline-block;
+  margin-right: 1.2rem;
+}
+
+.nav__li:last-child {
+  margin-right: 0;
+}
+
+.a {
+  color: royalblue;
+  cursor: pointer;
+}
+
+.a:hover {
+  text-decoration: underline;
+}

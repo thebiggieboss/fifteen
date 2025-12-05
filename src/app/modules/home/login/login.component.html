@@ -1,0 +1,40 @@
+<form (ngSubmit)="login()">
+  <div class="form-control mb-6">
+    <label for="userName">User name</label><br/>
+    <input
+        #userName
+        id="userName"
+        type="text"
+        name="userName"
+        autocomplete="username"
+        [ngModel]="(userName$ | async)?.value"
+        (change)="setUserNameValue(userName.value)"/>
+    <div
+        *ngIf="(userName$ | async)?.errors as errors"
+        class="form-control__error">
+      {{ errors[0] }}
+    </div>
+  </div>
+  <div class="form-control mb-6">
+    <label for="password">Password</label><br/>
+    <input
+        id="password"
+        #password
+        type="password"
+        name="password"
+        autocomplete="current-password"
+        [ngModel]="(password$ | async)?.value"
+        (change)="setPasswordValue(password.value)"/>
+    <div
+        *ngIf="(password$ | async)?.errors as errors"
+        class="form-control__error">
+      {{ errors[0] }}
+    </div>
+  </div>
+  <div
+      *ngIf="(APIError$ | async) as error"
+      class="api-error mb-24">
+    {{ error }}
+  </div>
+  <button type="submit" [disabled]="disabled$ | async">Login</button>
+</form>
